@@ -344,6 +344,10 @@ p + p{margin-top:1.1rem}
 .rsv-done{text-align:center;padding:1rem 0}
 .rsv-done b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--paper);margin-bottom:.4rem}
 .rsv-done p{color:var(--fog);font-size:.95rem}
+.rsv-done .acct-lead{margin-top:1.1rem;color:var(--paper)}
+.rsv-done .acct-no{margin:.6rem auto 0;padding:.85rem 1rem;max-width:22rem;border:1px solid var(--gold);border-radius:6px;color:var(--paper);font-size:1rem}
+.rsv-done .acct-no strong{color:var(--gold);font-size:1.15rem;letter-spacing:.02em;margin-left:.3rem;font-variant-numeric:tabular-nums}
+.rsv-done .acct-no small{display:block;margin-top:.2rem;color:var(--slate);font-size:.85rem}
 </style>
 <!-- ═══════════════════════════════════════════════════════════
      관리자 자기 방문 제외
@@ -591,13 +595,14 @@ p + p{margin-top:1.1rem}
       <div class="r"><dt>일시</dt><dd>2026년 12월 19일(토) · 20일(일) 오후 3시</dd></div>
       <div class="r"><dt>장소</dt><dd>김해 회현동소극장<small><a href="#visit" style="color:inherit">오시는 길 보기</a></small></dd></div>
       <div class="r"><dt>관람료</dt><dd>10,000원<small>관람료·후원금 전액 연말 불우이웃 돕기에 기부</small></dd></div>
+      <div class="r"><dt>입금 계좌</dt><dd>신한은행 100-036-088493<small>예금주 극단 해연</small></dd></div>
       <div class="r"><dt>관람</dt><dd>15세 이상</dd></div>
       <div class="r"><dt>문의</dt><dd>극단 해연 010-2858-9293</dd></div>
     </dl>
     <div class="rsv" id="reserve">
       <div id="rsvFormView">
         <h3>관람 예약</h3>
-        <p class="sub">남겨 주신 번호로 예약 확인 연락을 드립니다. 관람료는 당일 현장에서 받습니다.</p>
+        <p class="sub">예약 후 관람료를 계좌로 입금해 주시면 예약이 확정됩니다. 당일 현장에서 내셔도 됩니다.</p>
         <form id="rsvForm" novalidate>
           <label class="f" for="rsv-name">이름</label>
           <input id="rsv-name" type="text" autocomplete="name" maxlength="40" placeholder="예약자 이름">
@@ -620,8 +625,10 @@ p + p{margin-top:1.1rem}
         </form>
       </div>
       <div class="rsv-done" id="rsvDoneView" hidden>
-        <b>예약 신청이 접수되었습니다</b>
+        <b>예약되었습니다</b>
         <p id="rsvDoneText"></p>
+        <p class="acct-lead">다음 계좌로 입금해 주시면 예약이 확정됩니다.</p>
+        <p class="acct-no">신한은행 <strong>100-036-088493</strong><small>예금주 극단 해연</small></p>
       </div>
     </div>
     <a href="tel:010-2858-9293" class="btn btn--ghost"><i class="fa-solid fa-phone" aria-hidden="true"></i> 전화 문의 010-2858-9293</a>
@@ -793,7 +800,7 @@ new IntersectionObserver(es => {
       .then(function (out) {
         if (!out.ok) throw new Error(out.error || '기록 실패');
         document.getElementById('rsvDoneText').textContent =
-          name + '님, ' + dayEl.value + ' · ' + count + '명으로 접수했습니다. 확인 연락을 드리겠습니다.';
+          name + '님, ' + dayEl.value + ' · ' + count + '명 · 관람료 ' + (count * 10000).toLocaleString('ko-KR') + '원';
         document.getElementById('rsvFormView').hidden = true;
         document.getElementById('rsvDoneView').hidden = false;
         if (window.gtag) gtag('event', 'kkotpocha_reserve', { page_path: location.pathname });
